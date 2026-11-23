@@ -102,6 +102,13 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--mut);font-siz
 .rv{transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.tilt.done{transition:transform .18s ease-out,opacity .3s,border-color .25s,box-shadow .25s}.js-reveal .rv:not(.in){opacity:0;transform:perspective(900px) translate3d(0,50px,-120px) rotateX(-14deg)}
 dialog{background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:16px;max-width:560px;width:calc(100% - 2rem);padding:1.6rem}
 dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{font-size:1.5rem;margin-bottom:.8rem}dialog ul{color:var(--mut);padding-left:1.1rem}dialog .tags,dialog .pbtn{margin-top:1rem}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.portrait{position:relative}
+.portrait::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 0 55%,var(--ac),var(--ac2),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite;pointer-events:none;z-index:3}
+@keyframes spin{to{--a:360deg}}
+.portrait img{animation:bob 6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.portrait .glare{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--cx,50%) var(--cy,50%),rgba(255,255,255,.28),transparent 55%);mix-blend-mode:overlay}
+.portrait:hover .glare{opacity:1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.tilt{transform:none}}
 </style>
 </head>
@@ -123,7 +130,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{font-size:1.5rem;margin-bo
   <p class="hi">Hassan Ali · Python Full-Stack Developer · Computer Science Undergraduate</p>
   <h1><span>Building Software.</span><span class="l2">Exploring Intelligence.</span><span class="l3">Creating What’s Next.</span></h1>
   <p class="lead">I build practical web software with Python, FastAPI and JavaScript, and I’m moving toward a career in AI engineering.</p>
-  <div class="ctas"><a class="btn pri" href="#projects">View my projects</a><a class="btn" href="https://github.com/HafizHassanAlee" target="_blank" rel="noopener noreferrer">Explore GitHub</a><a class="btn" href="#contact">Contact me</a></div>
+  <div class="ctas"><a class="btn pri" href="#projects">View my projects</a><a class="btn" href="https://github.com/HafizHassanAlee" target="_blank" rel="noopener noreferrer">Explore GitHub</a><a class="btn" href="https://www.linkedin.com/in/hassan-alee/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="#contact">Contact me</a></div>
   <dl class="stats"><div><dt>8</dt><dd>Public projects</dd></div><div><dt>4</dt><dd>Person team, RumiWare</dd></div><div><dt>2030</dt><dd>AI Engineer goal</dd></div></dl>
  </div>
 </section>
@@ -134,7 +141,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{font-size:1.5rem;margin-bo
   <p class="lead">My journey started with programming fundamentals and expanded into Python backend development, APIs, databases, JavaScript and modern web technologies.</p>
   <p class="lead">I learn through hands-on projects. My long-term ambition is to become an AI Engineer and contribute to meaningful technology.</p></div>
  <div class="rv">
-  <figure class="portrait"><img src="hassan-removebg-preview.png" width="500" height="500" alt="Portrait of Hassan Ali" loading="lazy" onerror="this.parentElement.classList.add('noimg')"></figure>
+  <figure class="portrait tilt"><span class="glare"></span><img src="hassan-removebg-preview.png" width="500" height="500" alt="Portrait of Hassan Ali" loading="lazy" onerror="this.parentElement.classList.add('noimg')"></figure>
   <div class="cards">
    <div class="card tilt"><small>Current focus</small><strong>Python &amp; Backend</strong></div>
    <div class="card tilt"><small>Learning</small><strong>JavaScript and Software Engineering</strong></div>
@@ -194,7 +201,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{font-size:1.5rem;margin-bo
 
 <section id="contact"><div class="wrap contact">
  <div class="rv"><span class="eyebrow">Contact</span><h2>Have an Idea? Let’s Build Something.</h2>
-  <p class="lead">I’m always interested in connecting with developers, exploring ideas and working on meaningful software projects.</p><ul class="links" id="clinks"></ul></div>
+  <p class="lead">I’m always interested in connecting with developers, exploring ideas and working on meaningful software projects.</p><ul class="links" id="clinks"><li><a class="btn" href="https://github.com/HafizHassanAlee" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a class="btn" href="https://www.linkedin.com/in/hassan-alee/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul></div>
  <form id="cf" class="rv">
   <label>Your name<input class="f" name="n" required autocomplete="name"></label>
   <label>Your email<input class="f" name="e" type="email" required autocomplete="email"></label>
@@ -203,7 +210,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{font-size:1.5rem;margin-bo
  </form>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© <span id="yr"></span> Hassan Ali. Built by hand, still learning.</span><span><a href="https://github.com/HafizHassanAlee" target="_blank" rel="noopener noreferrer">GitHub</a> · <a id="fl" href="#contact">LinkedIn</a></span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Hassan Ali. Built by hand, still learning.</span><span><a href="https://github.com/HafizHassanAlee" target="_blank" rel="noopener noreferrer">GitHub</a> · <a id="fl" href="https://www.linkedin.com/in/hassan-alee/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></div></footer>
 <dialog id="dlg" aria-labelledby="dt"><div id="dbody"></div><div class="pbtn"><button class="btn" id="dx" type="button">Close</button></div></dialog>
 <button class="ico" id="top" aria-label="Back to top">↑</button>
 
