@@ -37,7 +37,8 @@ nav a.l:hover,nav a.l.on{color:var(--fg)}nav a.l.on{background:var(--bg2);box-sh
 @media(max-width:860px){#menu{display:inline-block}nav{position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);display:none;padding:.75rem 1.25rem 1.25rem}nav.open{display:block}nav ul{flex-direction:column}nav a.l{padding:.85rem}.cta-nav{display:none}}
 /* hero + 3D */
 .hero{position:relative;min-height:calc(100svh - 64px);display:flex;align-items:center;padding:4rem 0 5rem;overflow:hidden}
-#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 50% -5%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%)}
 .hero .wrap{transform:perspective(1200px) rotateY(var(--hy,0deg)) rotateX(var(--hx,0deg));transform-style:preserve-3d;transition:transform .25s ease-out}
 .hero h1{transform:translateZ(60px)}.hero .stats,.hero .ctas{transform:translateZ(25px)}
 .hero .wrap{position:relative;z-index:1}
@@ -114,6 +115,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{font-size:1.5rem;margin-bo
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
 <header class="top"><div class="wrap bar">
  <a class="logo" href="#home" aria-label="Hassan Ali, home">Hassan<b>.</b></a>
  <nav id="nav" aria-label="Main"><ul>
@@ -263,6 +265,25 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();toTop.onclick=()=>
 /* 3D card tilt */
 if(matchMedia('(pointer: fine)').matches&&!RM){document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.tilt');if(!c)return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg');c.style.setProperty('--cx',x*100+'%');c.style.setProperty('--cy',y*100+'%')},{passive:true});
  document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.tilt');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}})}
+
+/* background: reactive dot grid + drifting code symbols */
+(function(){const cv=$('#bg'),cx=cv.getContext('2d');let W,H,mx=-999,my=-999,sx=-999,sy=-999,a,m,l,n=0;
+ const TK=['{ }','</>','=>','()','[]','&&','fn','0x','//','==','git','api'];
+ const P=Array.from({length:20},()=>({x:Math.random(),y:Math.random(),v:.00005+Math.random()*.0001,s:12+Math.random()*10,t:TK[Math.random()*TK.length|0],o:.07+Math.random()*.1,k:.05+Math.random()*.2}));
+ function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+ function col(){const s=getComputedStyle(document.documentElement);a=s.getPropertyValue('--ac').trim();m=s.getPropertyValue('--mut').trim();l=s.getPropertyValue('--line').trim()}
+ function draw(t){if(n++%60===0)col();const g=48,R=130,off=(-scrollY*.18)%g;cx.clearRect(0,0,W,H);
+  if(sx<-900){sx=mx;sy=my}else{sx+=(mx-sx)*.15;sy+=(my-sy)*.15}
+  for(let x=0;x<=W+g;x+=g)for(let y=-g;y<=H+g;y+=g){const Y0=y+off,w=Math.sin(x*.011+t*.0006)+Math.cos(Y0*.013-t*.0005);let X=x,Y=Y0,r=1.1,c=l,al=.9;
+   if(w>1.65){c=a;r=1.8;al=.8}
+   const dx=x-sx,dy=Y0-sy,d=Math.hypot(dx,dy);if(d<R&&d>0){const k=1-d/R;X+=dx/d*k*8;Y+=dy/d*k*8;r+=k*1.6;c=a;al=.4+k*.6}
+   cx.globalAlpha=al;cx.fillStyle=c;cx.beginPath();cx.arc(X,Y,r,0,7);cx.fill()}
+  cx.fillStyle=m;
+  P.forEach(p=>{p.y-=p.v*16;if(p.y<-.05){p.y=1.05;p.x=Math.random()}const Y=((p.y*H+scrollY*-p.k)%(H+80)+H+80)%(H+80)-40;cx.globalAlpha=p.o;cx.font='500 '+p.s+'px "Geist Mono",ui-monospace,monospace';cx.fillText(p.t,p.x*W+Math.sin(t*.0004+p.s)*10,Y)});
+  cx.globalAlpha=1;if(!RM)requestAnimationFrame(draw)}
+ if(matchMedia('(pointer: fine)').matches)addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+ size();col();draw(0);addEventListener('resize',()=>{size();if(RM)draw(0)});if(RM)addEventListener('scroll',()=>draw(0),{passive:true});
+})();
 
 /* hero 3D tilt on mouse move */
 (function(){const w=$('.hero .wrap');if(RM||!w)return;addEventListener('pointermove',e=>{w.style.setProperty('--hy',((e.clientX/innerWidth-.5)*6)+'deg');w.style.setProperty('--hx',(-(e.clientY/innerHeight-.5)*5)+'deg')},{passive:true})})();
